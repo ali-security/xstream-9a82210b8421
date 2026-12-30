@@ -23,6 +23,7 @@ import java.util.HashMap;
 import java.util.Hashtable;
 import java.util.Iterator;
 import java.util.Map;
+import java.util.SortedMap;
 
 /**
  * Converts a java.util.Map to XML, specifying an 'entry'
@@ -106,6 +107,9 @@ public class MapConverter extends AbstractCollectionConverter {
         final Object key = readCompleteItem(reader, context, map);
         final Object value = readCompleteItem(reader, context, map);
 
+        if (!(target instanceof SortedMap)) {
+            SecurityUtils.checkForHashCodeDoSAttack(context, key);
+        }
         long now = System.currentTimeMillis();
         target.put(key, value);
         SecurityUtils.checkForCollectionDoSAttack(context, now);

@@ -12,6 +12,7 @@ package com.thoughtworks.xstream.converters.extended;
 
 import java.util.Iterator;
 import java.util.Map;
+import java.util.SortedMap;
 
 import com.thoughtworks.xstream.converters.ConversionException;
 import com.thoughtworks.xstream.converters.Converter;
@@ -340,6 +341,9 @@ public class NamedMapConverter extends MapConverter {
                 value = valueConverter.fromString(reader.getValue());
             }
 
+            if (!(target instanceof SortedMap)) {
+                SecurityUtils.checkForHashCodeDoSAttack(context, key);
+            }
             long now = System.currentTimeMillis();
             target.put(key, value);
             SecurityUtils.checkForCollectionDoSAttack(context, now);

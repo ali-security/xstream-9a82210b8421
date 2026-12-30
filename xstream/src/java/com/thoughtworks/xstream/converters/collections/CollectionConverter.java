@@ -24,6 +24,8 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.LinkedHashSet;
 import java.util.LinkedList;
+import java.util.Set;
+import java.util.SortedSet;
 import java.util.Vector;
 
 /**
@@ -98,6 +100,9 @@ public class CollectionConverter extends AbstractCollectionConverter {
         Collection collection, Collection target) {
         final Object item = readItem(reader, context, collection); // call readBareItem when deprecated method is removed
 
+        if (target instanceof Set && !(target instanceof SortedSet)) {
+            SecurityUtils.checkForHashCodeDoSAttack(context, item);
+        }
         long now = System.currentTimeMillis();
         target.add(item);
         SecurityUtils.checkForCollectionDoSAttack(context, now);
